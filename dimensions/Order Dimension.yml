@@ -1,0 +1,74 @@
+unique_name: "Order Dimension"
+object_type: "dimension"
+label: "Order"
+type: "standard"
+description: "Order header. Every order fact joins here on order_key and reaches Account, Market and Date (order date) through it."
+hierarchies:
+  - unique_name: "Order Hierarchy"
+    label: "Order"
+    levels:
+      - unique_name: "Order"
+        secondary_attributes:
+          - unique_name: "Order Status"
+            label: "Order Status"
+            description: "Current order status."
+            dataset: "qds_order"
+            key_columns:
+              - "order_status"
+            name_column: "order_status"
+          - unique_name: "Order Currency"
+            label: "Order Currency"
+            description: "Currency of the order's amounts."
+            dataset: "qds_order"
+            key_columns:
+              - "currency_cd"
+            name_column: "currency_cd"
+          - unique_name: "Sales Channel"
+            label: "Sales Channel"
+            description: "Sales channel code of the order."
+            dataset: "qds_order"
+            key_columns:
+              - "sales_channel_cd"
+            name_column: "sales_channel_cd"
+level_attributes:
+  - unique_name: "Order"
+    label: "Order"
+    description: "Order key (country-salesOrderId-source)."
+    dataset: "qds_order"
+    key_columns:
+      - "order_key"
+    name_column: "order_key"
+relationships:
+  - unique_name: "Order_to_Account"
+    from:
+      dataset: "qds_order"
+      hierarchy: "Order Hierarchy"
+      level: "Order"
+      join_columns:
+        - "account_key"
+    to:
+      dimension: "Account Dimension"
+      level: "Account Version"
+    type: "embedded"
+  - unique_name: "Order_to_Market"
+    from:
+      dataset: "qds_order"
+      hierarchy: "Order Hierarchy"
+      level: "Order"
+      join_columns:
+        - "affiliate_id"
+    to:
+      dimension: "Market Dimension"
+      level: "Market"
+    type: "embedded"
+  - unique_name: "Order_to_Date"
+    from:
+      dataset: "qds_order"
+      hierarchy: "Order Hierarchy"
+      level: "Order"
+      join_columns:
+        - "order_date"
+    to:
+      dimension: "Date_Dim"
+      level: "Date_Dim Level"
+    type: "embedded"

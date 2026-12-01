@@ -202,5 +202,21 @@ columns:
   - name: newday
     comment: date_key_no value for aggregating leap year days (YYYY0229 -> YYYY0228)
     data_type: string
+  - name: quarter_name
+    comment: Calendar quarter label, e.g. 2025 Q3
+    data_type: string
+    sql: CONCAT(CAST(year AS STRING), ' Q', CAST(quarter AS STRING))
+  - name: month_label
+    comment: Calendar month label, YYYY-MM
+    data_type: string
+    sql: FORMAT_DATE('%Y-%m', full_date)
+  - name: fiscal_year_name
+    comment: Performance (fiscal) year label, e.g. FY 2026
+    data_type: string
+    sql: CONCAT('FY ', CAST(fiscal_year AS STRING))
+  - name: fiscal_month_label
+    comment: Performance (fiscal) month label, e.g. FY 2026 M01 (Sep)
+    data_type: string
+    sql: CONCAT('FY ', CAST(fiscal_year AS STRING), ' M', LPAD(CAST(fiscal_month AS STRING), 2, '0'), ' (', FORMAT_DATE('%b', full_date), ')')
 connection_id: con_amw-semantic-layer-poc-dev_dates_mart
 table: dim_date

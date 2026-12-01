@@ -1,0 +1,37 @@
+unique_name: "qds_order"
+object_type: "dataset"
+label: "Order (account resolved)"
+description: "One row per order with the account version in effect at order time (SCD2 range join resolved here). Backs the Order dimension."
+connection_id: "con_amw-semantic-layer-poc-dev_order_mart"
+sql: |-
+  SELECT
+    o.order_key,
+    SAFE_CAST(o.affiliate_cd AS INT64) AS affiliate_id,
+    o.order_date,
+    o.order_status,
+    o.currency_cd,
+    o.sales_channel_cd,
+    COALESCE(a.account_key, -1) AS account_key
+  FROM `amw-semantic-layer-poc-dev.order_mart.fct_order` o
+  LEFT JOIN `amw-semantic-layer-poc-dev.account_mart.dim_account` a
+    ON  a.affiliate_id = SAFE_CAST(o.affiliate_cd AS INT64)
+    AND a.account_id   = o.ordering_account_id
+    AND o.order_ts >= a.valid_from_ts
+    AND o.order_ts <  a.valid_to_ts
+  WHERE TRUE
+  QUALIFY ROW_NUMBER() OVER (PARTITION BY o.order_key ORDER BY a.valid_from_ts DESC) = 1
+columns:
+  - name: "order_key"
+    data_type: "string"
+  - name: "affiliate_id"
+    data_type: "long"
+  - name: "order_date"
+    data_type: "date"
+  - name: "order_status"
+    data_type: "string"
+  - name: "currency_cd"
+    data_type: "string"
+  - name: "sales_channel_cd"
+    data_type: "string"
+  - name: "account_key"
+    data_type: "long"

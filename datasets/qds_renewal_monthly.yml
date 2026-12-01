@@ -1,0 +1,44 @@
+unique_name: "qds_renewal_monthly"
+object_type: "dataset"
+label: "Renewal Monthly"
+description: "Eligible ABOs (active, ABO type, at the August month-end snapshot) x the Sep-Nov grace months, with renewed-by-month-end flag (expiration pushed past the performance-year end)."
+connection_id: "con_amw-semantic-layer-poc-dev_order_mart"
+sql: |-
+  WITH elig AS (
+    SELECT s.affiliate_id, s.account_id, s.account_key, s.snapshot_date AS py_end
+    FROM `amw-semantic-layer-poc-dev.account_mart.dim_account_monthly_snapshot` s
+    WHERE EXTRACT(MONTH FROM s.snapshot_date) = 8
+      AND s.affiliate_id IN (70, 180)
+      AND s.account_type_cd = 'I'   /* VERIFY: code for ABO */
+      AND s.is_active
+  ),
+  months AS (
+    SELECT e.*, DATE_ADD(DATE_ADD(e.py_end, INTERVAL 1 DAY), INTERVAL k MONTH) AS month_date
+    FROM elig e, UNNEST([0, 1, 2]) AS k
+  )
+  SELECT
+    m.affiliate_id,
+    m.account_id,
+    m.account_key,
+    m.month_date,
+    1 AS eligible_flag,
+    IF(r.expiration_date > m.py_end, 1, 0) AS renewed_flag
+  FROM months m
+  LEFT JOIN `amw-semantic-layer-poc-dev.account_mart.dim_account_monthly_snapshot` r
+    ON  r.affiliate_id = m.affiliate_id
+    AND r.account_id   = m.account_id
+    AND r.snapshot_month_key = EXTRACT(YEAR FROM m.month_date) * 100 + EXTRACT(MONTH FROM m.month_date)
+  WHERE m.month_date <= CURRENT_DATE()
+columns:
+  - name: "affiliate_id"
+    data_type: "long"
+  - name: "account_id"
+    data_type: "long"
+  - name: "account_key"
+    data_type: "long"
+  - name: "month_date"
+    data_type: "date"
+  - name: "eligible_flag"
+    data_type: "long"
+  - name: "renewed_flag"
+    data_type: "long"

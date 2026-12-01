@@ -1,0 +1,33 @@
+unique_name: "Market Dimension"
+object_type: "dimension"
+label: "Market"
+type: "standard"
+description: "Market (affiliate). Orders cover Japan and Korea."
+hierarchies:
+  - unique_name: "Market Hierarchy"
+    label: "Market"
+    levels:
+      - unique_name: "Market"
+        secondary_attributes:
+          - unique_name: "Affiliate Full Name"
+            label: "Affiliate Full Name"
+            description: "Full affiliate name."
+            dataset: "dim_affiliate"
+            key_columns:
+              - "affiliate_full_name"
+            name_column: "affiliate_full_name"
+          - unique_name: "Market Currency"
+            label: "Market Currency"
+            description: "Default currency of the market (amounts are in local currency)."
+            dataset: "dim_affiliate"
+            key_columns:
+              - "default_iso_currency_cd"
+            name_column: "default_iso_currency_cd"
+level_attributes:
+  - unique_name: "Market"
+    label: "Market"
+    description: "Market (affiliate) name."
+    dataset: "dim_affiliate"
+    key_columns:
+      - "affiliate_id"
+    name_column: "affiliate_name"

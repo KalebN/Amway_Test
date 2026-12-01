@@ -1,7 +1,153 @@
-unique_name: Amway Test
-object_type: model
-label: Amway Test
+unique_name: "Amway Test"
+object_type: "model"
+label: "Amway Test"
+description: "Orders (header, lines, adjustments, payments, shipments) with Repeat Buyer and Renewal Rate by market, month and account type."
+relationships:
+  - unique_name: "fct_order_to_Order"
+    from:
+      dataset: "fct_order"
+      join_columns:
+        - "order_key"
+    to:
+      dimension: "Order Dimension"
+      level: "Order"
+  - unique_name: "fct_order_lines_to_Order"
+    from:
+      dataset: "fct_order_lines"
+      join_columns:
+        - "order_key"
+    to:
+      dimension: "Order Dimension"
+      level: "Order"
+  - unique_name: "fct_adjustment_to_Order"
+    from:
+      dataset: "fct_adjustment"
+      join_columns:
+        - "order_key"
+    to:
+      dimension: "Order Dimension"
+      level: "Order"
+  - unique_name: "fct_payment_to_Order"
+    from:
+      dataset: "fct_payment"
+      join_columns:
+        - "order_key"
+    to:
+      dimension: "Order Dimension"
+      level: "Order"
+  - unique_name: "fct_shipment_to_Order"
+    from:
+      dataset: "fct_shipment"
+      join_columns:
+        - "order_key"
+    to:
+      dimension: "Order Dimension"
+      level: "Order"
+  - unique_name: "repeat_buyer_date"
+    from:
+      dataset: "qds_repeat_buyer_monthly"
+      join_columns:
+        - "month_date"
+    to:
+      dimension: "Date_Dim"
+      level: "Date_Dim Level"
+  - unique_name: "repeat_buyer_market"
+    from:
+      dataset: "qds_repeat_buyer_monthly"
+      join_columns:
+        - "affiliate_id"
+    to:
+      dimension: "Market Dimension"
+      level: "Market"
+  - unique_name: "repeat_buyer_account"
+    from:
+      dataset: "qds_repeat_buyer_monthly"
+      join_columns:
+        - "account_key"
+    to:
+      dimension: "Account Dimension"
+      level: "Account Version"
+  - unique_name: "renewal_date"
+    from:
+      dataset: "qds_renewal_monthly"
+      join_columns:
+        - "month_date"
+    to:
+      dimension: "Date_Dim"
+      level: "Date_Dim Level"
+  - unique_name: "renewal_market"
+    from:
+      dataset: "qds_renewal_monthly"
+      join_columns:
+        - "affiliate_id"
+    to:
+      dimension: "Market Dimension"
+      level: "Market"
+  - unique_name: "renewal_account"
+    from:
+      dataset: "qds_renewal_monthly"
+      join_columns:
+        - "account_key"
+    to:
+      dimension: "Account Dimension"
+      level: "Account Version"
+dimensions:
+  - "Payment Method Dimension"
+  - "Adjustment Type Dimension"
 metrics:
-  - unique_name: m_fct_order_gross_price_amt_sum
-    folder: Order Metrics
-relationships: []
+  - unique_name: "Order Count"
+    folder: "Orders"
+  - unique_name: "Ordering Accounts"
+    folder: "Orders"
+  - unique_name: "m_fct_order_gross_price_amt_sum"
+    folder: "Order Amounts"
+  - unique_name: "Total Order Value"
+    folder: "Order Amounts"
+  - unique_name: "Order Discount Amount"
+    folder: "Order Amounts"
+  - unique_name: "Refund Amount"
+    folder: "Order Amounts"
+  - unique_name: "Total PV"
+    folder: "Order Amounts"
+  - unique_name: "Total BV"
+    folder: "Order Amounts"
+  - unique_name: "Average Order Value"
+    folder: "Order Amounts"
+  - unique_name: "Order Line Count"
+    folder: "Lines"
+  - unique_name: "Ordered Quantity"
+    folder: "Lines"
+  - unique_name: "Shipped Quantity"
+    folder: "Lines"
+  - unique_name: "Cancelled Quantity"
+    folder: "Lines"
+  - unique_name: "Lines per Order"
+    folder: "Lines"
+  - unique_name: "Adjustment Count"
+    folder: "Adjustments"
+  - unique_name: "Adjustment Discount Amount"
+    folder: "Adjustments"
+  - unique_name: "Payment Count"
+    folder: "Payments"
+  - unique_name: "Payment Value Amount"
+    folder: "Payments"
+  - unique_name: "Shipment Count"
+    folder: "Shipments"
+  - unique_name: "Fulfilled Quantity"
+    folder: "Shipments"
+  - unique_name: "Average Order to Ship Hours"
+    folder: "Shipments"
+  - unique_name: "Repeat Buyers"
+    folder: "Repeat Buyer"
+  - unique_name: "Buyers in Month"
+    folder: "Repeat Buyer"
+  - unique_name: "Active Buyers 3M"
+    folder: "Repeat Buyer"
+  - unique_name: "Repeat Buyer Rate"
+    folder: "Repeat Buyer"
+  - unique_name: "ABOs Eligible for Renewal"
+    folder: "Renewal"
+  - unique_name: "ABOs Renewed"
+    folder: "Renewal"
+  - unique_name: "Renewal Rate"
+    folder: "Renewal"

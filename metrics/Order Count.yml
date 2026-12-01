@@ -1,6 +1,9 @@
-unique_name: Order Count
-object_type: metric
-label: Order Count
-calculation_method: count non-null
-column: order_key
-dataset: fct_order
+unique_name: "Order Count"
+object_type: "metric"
+label: "Order Count"
+description: "Number of orders."
+calculation_method: "count non-null"
+dataset: "fct_order"
+column: "order_key"
+format: "#,##0"
+unrelated_dimensions_handling: "repeat"

@@ -1,0 +1,71 @@
+unique_name: "Account Dimension"
+object_type: "dimension"
+label: "Account"
+type: "standard"
+description: "Account (SCD2). Facts join the version in effect at the event (order time or month end), so Account Type is point in time; Current Account Type is today's value."
+hierarchies:
+  - unique_name: "Account Hierarchy"
+    label: "Account"
+    levels:
+      - unique_name: "Account"
+        secondary_attributes:
+          - unique_name: "Current Account Type"
+            label: "Current Account Type"
+            description: "Account type on the latest version, regardless of event date."
+            dataset: "qds_account"
+            key_columns:
+              - "current_account_type_desc"
+            name_column: "current_account_type_desc"
+      - unique_name: "Account Version"
+        is_hidden: true
+  - unique_name: "Account Type Hierarchy"
+    label: "Account Type"
+    levels:
+      - unique_name: "Account Type"
+  - unique_name: "Account Status Hierarchy"
+    label: "Account Status"
+    levels:
+      - unique_name: "Account Status"
+  - unique_name: "Business Nature Hierarchy"
+    label: "Business Nature"
+    levels:
+      - unique_name: "Business Nature"
+level_attributes:
+  - unique_name: "Account"
+    label: "Account"
+    description: "Account number within its market."
+    dataset: "qds_account"
+    key_columns:
+      - "affiliate_id"
+      - "account_id"
+    name_column: "account_label"
+  - unique_name: "Account Version"
+    label: "Account Version"
+    description: "Hidden SCD2 version key; join target for facts."
+    dataset: "qds_account"
+    key_columns:
+      - "account_key"
+    name_column: "account_key"
+    is_hidden: true
+  - unique_name: "Account Type"
+    label: "Account Type"
+    description: "Account type as of the event."
+    dataset: "qds_account"
+    key_columns:
+      - "account_type_cd"
+      - "account_type_desc"
+    name_column: "account_type_desc"
+  - unique_name: "Account Status"
+    label: "Account Status"
+    description: "Account status as of the event."
+    dataset: "qds_account"
+    key_columns:
+      - "account_status_name"
+    name_column: "account_status_name"
+  - unique_name: "Business Nature"
+    label: "Business Nature"
+    description: "Business nature as of the event."
+    dataset: "qds_account"
+    key_columns:
+      - "business_nature_name"
+    name_column: "business_nature_name"

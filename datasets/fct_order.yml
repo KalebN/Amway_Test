@@ -195,5 +195,8 @@ columns:
   - name: affiliate_id
     data_type: long
     sql: SAFE_CAST(affiliate_cd AS INT64)
+  - name: buyer_account_key
+    data_type: string
+    sql: CONCAT(affiliate_cd, '-', CAST(ordering_account_id AS STRING))
 connection_id: con_amw-semantic-layer-poc-dev_order_mart
 table: fct_order
