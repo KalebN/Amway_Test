@@ -39,6 +39,16 @@ hierarchies:
     levels:
       - unique_name: fiscal_year
       - unique_name: fiscal_quarter
+        secondary_attributes:
+          - unique_name: fiscal_quarter_of_year
+            folder: Date Dimension
+            label: Performance Quarter of Year
+            description: Performance quarter number (1-4, Q1 = Sep-Nov) regardless of year.
+            dataset: dim_date
+            key_columns:
+              - fiscal_qtr
+            name_column: fiscal_qtr
+            sort_column: fiscal_qtr
       - unique_name: fiscal_month
       - unique_name: Date_Dim Level
 level_attributes:
@@ -100,8 +110,7 @@ level_attributes:
     dataset: dim_date
     key_columns:
       - fiscal_year
-      - fiscal_quarter_num
+      - fiscal_qtr
     name_column: fiscal_quarter_label
-    sort_column: fiscal_quarter_label
     time_unit: quarter
 type: time
