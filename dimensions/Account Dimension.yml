@@ -5,11 +5,13 @@ type: "standard"
 description: "Account (SCD2). Facts join the version in effect at the event (order time or month end), so Account Type is point in time; Current Account Type is today's value."
 hierarchies:
   - unique_name: "Account Hierarchy"
+    folder: "Attributes - Account"
     label: "Account"
     levels:
       - unique_name: "Account"
         secondary_attributes:
           - unique_name: "Current Account Type"
+            folder: "Attributes - Account"
             label: "Current Account Type"
             description: "Account type on the latest version, regardless of event date."
             dataset: "qds_account"
@@ -19,18 +21,21 @@ hierarchies:
       - unique_name: "Account Version"
         is_hidden: true
   - unique_name: "Account Type Hierarchy"
+    folder: "Attributes - Account"
     label: "Account Type"
     levels:
       - unique_name: "Account Type"
       - unique_name: "Account Version"
         is_hidden: true
   - unique_name: "Account Status Hierarchy"
+    folder: "Attributes - Account"
     label: "Account Status"
     levels:
       - unique_name: "Account Status"
       - unique_name: "Account Version"
         is_hidden: true
   - unique_name: "Business Nature Hierarchy"
+    folder: "Attributes - Account"
     label: "Business Nature"
     levels:
       - unique_name: "Business Nature"

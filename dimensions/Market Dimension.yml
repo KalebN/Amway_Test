@@ -5,11 +5,13 @@ type: "standard"
 description: "Market (affiliate). Orders cover Japan and Korea."
 hierarchies:
   - unique_name: "Market Hierarchy"
+    folder: "Attributes - Market"
     label: "Market"
     levels:
       - unique_name: "Market"
         secondary_attributes:
           - unique_name: "Affiliate Full Name"
+            folder: "Attributes - Market"
             label: "Affiliate Full Name"
             description: "Full affiliate name."
             dataset: "dim_affiliate"
@@ -17,6 +19,7 @@ hierarchies:
               - "affiliate_full_name"
             name_column: "affiliate_full_name"
           - unique_name: "Market Currency"
+            folder: "Attributes - Market"
             label: "Market Currency"
             description: "Default currency of the market (amounts are in local currency)."
             dataset: "dim_affiliate"

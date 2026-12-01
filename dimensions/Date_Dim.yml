@@ -6,13 +6,14 @@ description: >-
   performance (fiscal, Sep-Aug) Year > Month > Date.
 hierarchies:
   - unique_name: Date_Dim_Hierarchy
+    folder: "Attributes - Date"
     label: Calendar
-    folder: Date Dimension
     levels:
       - unique_name: year
       - unique_name: quarter
         secondary_attributes:
           - unique_name: quarter_of_year
+            folder: "Attributes - Date"
             label: Quarter of Year
             description: Quarter number (1-4) regardless of year.
             dataset: dim_date
@@ -23,6 +24,7 @@ hierarchies:
       - unique_name: month
         secondary_attributes:
           - unique_name: month_of_year
+            folder: "Attributes - Date"
             label: Month of Year
             description: Month name regardless of year.
             dataset: dim_date
@@ -32,8 +34,8 @@ hierarchies:
             sort_column: month
       - unique_name: Date_Dim Level
   - unique_name: Fiscal_Hierarchy
+    folder: "Attributes - Date"
     label: Performance Year
-    folder: Date Dimension
     levels:
       - unique_name: fiscal_year
       - unique_name: fiscal_month

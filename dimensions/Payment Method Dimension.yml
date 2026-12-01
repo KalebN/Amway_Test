@@ -5,6 +5,7 @@ is_degenerate: true
 description: "Payment method code. Slices payment metrics only."
 hierarchies:
   - unique_name: "Payment Method Dimension"
+    folder: "Attributes - Payment"
     label: "Payment Method"
     levels:
       - unique_name: "Payment Method"

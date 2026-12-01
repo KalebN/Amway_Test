@@ -5,6 +5,7 @@ is_degenerate: true
 description: "Adjustment type. Slices adjustment metrics only."
 hierarchies:
   - unique_name: "Adjustment Type Dimension"
+    folder: "Attributes - Adjustment"
     label: "Adjustment Type"
     levels:
       - unique_name: "Adjustment Type"
