@@ -1,0 +1,13 @@
+unique_name: "ABOs Still Active"
+object_type: "metric"
+label: "ABOs Still Active"
+description: "Eligible ABOs that are still active Amway Business accounts at the end of the month (alternative renewal signal)."
+calculation_method: "sum"
+dataset: "qds_renewal_monthly"
+column: "active_flag"
+format: "#,##0"
+unrelated_dimensions_handling: "repeat"
+semi_additive:
+  position: "last"
+  relationships:
+    - "renewal_date"

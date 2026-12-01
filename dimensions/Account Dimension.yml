@@ -22,14 +22,20 @@ hierarchies:
     label: "Account Type"
     levels:
       - unique_name: "Account Type"
+      - unique_name: "Account Version"
+        is_hidden: true
   - unique_name: "Account Status Hierarchy"
     label: "Account Status"
     levels:
       - unique_name: "Account Status"
+      - unique_name: "Account Version"
+        is_hidden: true
   - unique_name: "Business Nature Hierarchy"
     label: "Business Nature"
     levels:
       - unique_name: "Business Nature"
+      - unique_name: "Account Version"
+        is_hidden: true
 level_attributes:
   - unique_name: "Account"
     label: "Account"
