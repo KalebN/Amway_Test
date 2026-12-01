@@ -29,8 +29,8 @@ sql: |-
   )
   SELECT
     g.party_id,
-    COALESCE(g.party_type_desc, 'Unknown')          AS party_type,
-    COALESCE(g.gender_desc, 'Unknown')              AS gender,
+    COALESCE(NULLIF(g.party_type_desc, 'UNK'), 'Unknown')          AS party_type,
+    COALESCE(NULLIF(g.gender_desc, 'UNK'), 'Unknown')              AS gender,
     CASE WHEN g.age IS NULL OR g.age < 0 OR g.age > 110 THEN 'Unknown'
          WHEN g.age < 20 THEN 'Under 20'
          WHEN g.age < 30 THEN '20-29'
@@ -43,8 +43,8 @@ sql: |-
          WHEN g.age < 20 THEN 1 WHEN g.age < 30 THEN 2 WHEN g.age < 40 THEN 3
          WHEN g.age < 50 THEN 4 WHEN g.age < 60 THEN 5 WHEN g.age < 70 THEN 6
          ELSE 7 END                                 AS age_band_sort,
-    COALESCE(g.marital_status_desc, 'Unknown')      AS marital_status,
-    COALESCE(g.nationality_country_name, 'Unknown') AS nationality,
+    COALESCE(NULLIF(g.marital_status_desc, 'UNK'), 'Unknown')      AS marital_status,
+    COALESCE(NULLIF(g.nationality_country_name, 'UNK'), 'Unknown') AS nationality,
     COALESCE(a.country_code, 'UNK')                 AS address_country,
     COALESCE(a.state_cd, 'Unknown')                 AS region,
     COALESCE(a.city_name, 'Unknown')                AS city
