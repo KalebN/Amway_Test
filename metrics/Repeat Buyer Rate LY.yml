@@ -1,0 +1,17 @@
+unique_name: "Repeat Buyer Rate LY"
+object_type: "metric_calc"
+label: "Repeat Buyer Rate LY"
+description: "Repeat Buyer Rate for the same period one year earlier. Uses the fiscal year when a fiscal level is in the query, otherwise the calendar year; empty when there is no prior-year data."
+expression: |-
+  CASE
+    WHEN ISEMPTY([Measures].[Repeat Buyer Rate]) THEN NULL
+    WHEN [Date_Dim].[Fiscal_Hierarchy].CurrentMember.Level.Ordinal > 0 THEN
+      (ParallelPeriod([Date_Dim].[Fiscal_Hierarchy].[fiscal_year], 1,
+                      [Date_Dim].[Fiscal_Hierarchy].CurrentMember),
+       [Measures].[Repeat Buyer Rate])
+    ELSE
+      (ParallelPeriod([Date_Dim].[Date_Dim_Hierarchy].[year], 1,
+                      [Date_Dim].[Date_Dim_Hierarchy].CurrentMember),
+       [Measures].[Repeat Buyer Rate])
+  END
+format: "percent"
