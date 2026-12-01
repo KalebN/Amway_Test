@@ -80,3 +80,16 @@ level_attributes:
     key_columns:
       - "business_nature_name"
     name_column: "business_nature_name"
+relationships:
+  - unique_name: "Account_to_Party_Bridge"
+    from:
+      dataset: "qds_account"
+      hierarchy: "Account Hierarchy"
+      level: "Account Version"
+      join_columns:
+        - "affiliate_id"
+        - "account_id"
+    to:
+      dimension: "Account Party Bridge"
+      level: "Account Party Bridge Key"
+    type: "embedded"

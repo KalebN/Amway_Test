@@ -1,0 +1,111 @@
+unique_name: "Party Dimension"
+object_type: "dimension"
+label: "Party"
+type: "standard"
+description: "The people (or organizations) on an account, with current non-identifying attributes. Linked to Account through the Account-Party bridge, so a joint account counts under each of its holders."
+hierarchies:
+  - unique_name: "Party Region Hierarchy"
+    folder: "Attributes - Party"
+    label: "Party Region"
+    levels:
+      - unique_name: "Region"
+      - unique_name: "City"
+      - unique_name: "Party"
+        is_hidden: true
+  - unique_name: "Gender Hierarchy"
+    folder: "Attributes - Party"
+    label: "Gender"
+    levels:
+      - unique_name: "Gender"
+      - unique_name: "Party"
+        is_hidden: true
+  - unique_name: "Age Band Hierarchy"
+    folder: "Attributes - Party"
+    label: "Age Band"
+    levels:
+      - unique_name: "Age Band"
+      - unique_name: "Party"
+        is_hidden: true
+  - unique_name: "Party Type Hierarchy"
+    folder: "Attributes - Party"
+    label: "Party Type"
+    levels:
+      - unique_name: "Party Type"
+      - unique_name: "Party"
+        is_hidden: true
+  - unique_name: "Marital Status Hierarchy"
+    folder: "Attributes - Party"
+    label: "Marital Status"
+    levels:
+      - unique_name: "Marital Status"
+      - unique_name: "Party"
+        is_hidden: true
+  - unique_name: "Nationality Hierarchy"
+    folder: "Attributes - Party"
+    label: "Nationality"
+    levels:
+      - unique_name: "Nationality"
+      - unique_name: "Party"
+        is_hidden: true
+level_attributes:
+  - unique_name: "Party"
+    label: "Party"
+    description: "Hidden party id; join target from the Account-Party bridge."
+    dataset: "qds_party"
+    key_columns:
+      - "party_id"
+    name_column: "party_id"
+    is_hidden: true
+  - unique_name: "Region"
+    label: "Region"
+    description: "State or prefecture of the party's current primary address."
+    dataset: "qds_party"
+    key_columns:
+      - "address_country"
+      - "region"
+    name_column: "region"
+  - unique_name: "City"
+    label: "City"
+    description: "City of the party's current primary address."
+    dataset: "qds_party"
+    key_columns:
+      - "address_country"
+      - "region"
+      - "city"
+    name_column: "city"
+  - unique_name: "Gender"
+    label: "Gender"
+    description: "Current gender on the party record."
+    dataset: "qds_party"
+    key_columns:
+      - "gender"
+    name_column: "gender"
+  - unique_name: "Age Band"
+    label: "Age Band"
+    description: "Age today, banded; Unknown when birth date is missing or not known."
+    dataset: "qds_party"
+    key_columns:
+      - "age_band"
+    name_column: "age_band"
+    sort_column: "age_band_sort"
+  - unique_name: "Party Type"
+    label: "Party Type"
+    description: "Person or organization."
+    dataset: "qds_party"
+    key_columns:
+      - "party_type"
+    name_column: "party_type"
+  - unique_name: "Marital Status"
+    label: "Marital Status"
+    description: "Current marital status."
+    dataset: "qds_party"
+    key_columns:
+      - "marital_status"
+    name_column: "marital_status"
+  - unique_name: "Nationality"
+    label: "Nationality"
+    description: "Nationality country."
+    dataset: "qds_party"
+    key_columns:
+      - "nationality"
+    name_column: "nationality"
