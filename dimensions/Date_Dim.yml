@@ -1,90 +1,94 @@
-unique_name: "Date_Dim"
-object_type: "dimension"
-label: "Date Dimension"
-type: "time"
-description: "Calendar from dates_mart.dim_date: calendar Year > Quarter > Month > Date, and performance (fiscal, Sep-Aug) Year > Month > Date."
+unique_name: Date_Dim
+object_type: dimension
+label: Date Dimension
+description: >-
+  Calendar from dates_mart.dim_date: calendar Year > Quarter > Month > Date, and
+  performance (fiscal, Sep-Aug) Year > Month > Date.
 hierarchies:
-  - unique_name: "Date_Dim_Hierarchy"
-    label: "Calendar"
+  - unique_name: Date_Dim_Hierarchy
+    label: Calendar
+    folder: Date Dimension
     levels:
-      - unique_name: "year"
-      - unique_name: "quarter"
+      - unique_name: year
+      - unique_name: quarter
         secondary_attributes:
-          - unique_name: "quarter_of_year"
-            label: "Quarter of Year"
-            description: "Quarter number (1-4) regardless of year."
-            dataset: "dim_date"
+          - unique_name: quarter_of_year
+            label: Quarter of Year
+            description: Quarter number (1-4) regardless of year.
+            dataset: dim_date
             key_columns:
-              - "quarter"
-            name_column: "quarter"
-            sort_column: "quarter"
-      - unique_name: "month"
+              - quarter
+            name_column: quarter
+            sort_column: quarter
+      - unique_name: month
         secondary_attributes:
-          - unique_name: "month_of_year"
-            label: "Month of Year"
-            description: "Month name regardless of year."
-            dataset: "dim_date"
+          - unique_name: month_of_year
+            label: Month of Year
+            description: Month name regardless of year.
+            dataset: dim_date
             key_columns:
-              - "month"
-            name_column: "month_name"
-            sort_column: "month"
-      - unique_name: "Date_Dim Level"
-  - unique_name: "Fiscal_Hierarchy"
-    label: "Performance Year"
+              - month
+            name_column: month_name
+            sort_column: month
+      - unique_name: Date_Dim Level
+  - unique_name: Fiscal_Hierarchy
+    label: Performance Year
+    folder: Date Dimension
     levels:
-      - unique_name: "fiscal_year"
-      - unique_name: "fiscal_month"
-      - unique_name: "Date_Dim Level"
+      - unique_name: fiscal_year
+      - unique_name: fiscal_month
+      - unique_name: Date_Dim Level
 level_attributes:
-  - unique_name: "Date_Dim Level"
-    label: "Date"
-    description: "Calendar date."
-    dataset: "dim_date"
+  - unique_name: Date_Dim Level
+    label: Date
+    description: Calendar date.
+    dataset: dim_date
     key_columns:
-      - "full_date"
-    name_column: "full_date"
-    time_unit: "day"
-  - unique_name: "month"
-    label: "Month"
-    description: "Calendar month (YYYY-MM)."
-    dataset: "dim_date"
+      - full_date
+    name_column: full_date
+    time_unit: day
+  - unique_name: month
+    label: Month
+    description: Calendar month (YYYY-MM).
+    dataset: dim_date
     key_columns:
-      - "mo_yr_key_no"
-    name_column: "month_label"
-    sort_column: "mo_yr_key_no"
-    time_unit: "month"
-  - unique_name: "quarter"
-    label: "Quarter"
-    description: "Calendar quarter (e.g. 2025 Q3)."
-    dataset: "dim_date"
+      - mo_yr_key_no
+    name_column: month_label
+    sort_column: mo_yr_key_no
+    time_unit: month
+  - unique_name: quarter
+    label: Quarter
+    description: Calendar quarter (e.g. 2025 Q3).
+    dataset: dim_date
     key_columns:
-      - "year"
-      - "quarter"
-    name_column: "quarter_name"
-    time_unit: "quarter"
-  - unique_name: "year"
-    label: "Year"
-    description: "Calendar year."
-    dataset: "dim_date"
+      - year
+      - quarter
+    name_column: quarter_name
+    time_unit: quarter
+  - unique_name: year
+    label: Year
+    description: Calendar year.
+    dataset: dim_date
     key_columns:
-      - "year"
-    name_column: "year"
-    time_unit: "year"
-  - unique_name: "fiscal_year"
-    label: "Performance Year"
-    description: "Performance (fiscal) year, September to August."
-    dataset: "dim_date"
+      - year
+    name_column: year
+    time_unit: year
+  - unique_name: fiscal_year
+    label: Performance Year
+    description: Performance (fiscal) year, September to August.
+    dataset: dim_date
     key_columns:
-      - "fiscal_year"
-    name_column: "fiscal_year_name"
-    sort_column: "fiscal_year"
-    time_unit: "year"
-  - unique_name: "fiscal_month"
-    label: "Performance Month"
-    description: "Month within the performance year (M01 = September)."
-    dataset: "dim_date"
+      - fiscal_year
+    name_column: fiscal_year_name
+    sort_column: fiscal_year
+    time_unit: year
+  - unique_name: fiscal_month
+    label: Performance Month
+    description: Month within the performance year (M01 = September).
+    dataset: dim_date
     key_columns:
-      - "fiscal_year"
-      - "fiscal_month"
-    name_column: "fiscal_month_label"
-    time_unit: "month"
+      - fiscal_year
+      - fiscal_month
+    name_column: fiscal_month_label
+    time_unit: month
+type: time
