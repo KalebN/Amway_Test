@@ -6,7 +6,7 @@ description: >-
   performance (fiscal, Sep-Aug) Year > Quarter > Month > Date.
 hierarchies:
   - unique_name: Date_Dim_Hierarchy
-    label: Calendar
+    label: Calendar Date Hierarchy
     folder: Date Dimension
     levels:
       - unique_name: year
@@ -34,17 +34,17 @@ hierarchies:
             sort_column: month
       - unique_name: Date_Dim Level
   - unique_name: Fiscal_Hierarchy
-    label: Performance Year
+    label: Fiscal Date Hierarchy
     folder: Date Dimension
     levels:
       - unique_name: fiscal_year
       - unique_name: fiscal_quarter
         secondary_attributes:
           - unique_name: fiscal_quarter_of_year
-            folder: Date Dimension
-            label: Performance Quarter of Year
+            label: Fiscal Quarter of Year
             description: Performance quarter number (1-4, Q1 = Sep-Nov) regardless of year.
             dataset: dim_date
+            folder: Date Dimension
             key_columns:
               - fiscal_qtr
             name_column: fiscal_qtr
@@ -87,7 +87,7 @@ level_attributes:
     name_column: year
     time_unit: year
   - unique_name: fiscal_year
-    label: Performance Year
+    label: Fiscal Year
     description: Performance (fiscal) year, September to August.
     dataset: dim_date
     key_columns:
@@ -96,7 +96,7 @@ level_attributes:
     sort_column: fiscal_year
     time_unit: year
   - unique_name: fiscal_month
-    label: Performance Month
+    label: Fiscal Month
     description: Month within the performance year (M01 = September).
     dataset: dim_date
     key_columns:
@@ -105,7 +105,7 @@ level_attributes:
     name_column: fiscal_month_label
     time_unit: month
   - unique_name: fiscal_quarter
-    label: Performance Quarter
+    label: Fiscal Quarter
     description: Quarter of the performance year (Q1 = Sep-Nov, Q4 = Jun-Aug).
     dataset: dim_date
     key_columns:
