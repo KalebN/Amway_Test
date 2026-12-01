@@ -3,7 +3,7 @@ object_type: dimension
 label: Date Dimension
 description: >-
   Calendar from dates_mart.dim_date: calendar Year > Quarter > Month > Date, and
-  performance (fiscal, Sep-Aug) Year > Month > Date.
+  performance (fiscal, Sep-Aug) Year > Quarter > Month > Date.
 hierarchies:
   - unique_name: Date_Dim_Hierarchy
     label: Calendar
@@ -38,6 +38,7 @@ hierarchies:
     folder: Date Dimension
     levels:
       - unique_name: fiscal_year
+      - unique_name: fiscal_quarter
       - unique_name: fiscal_month
       - unique_name: Date_Dim Level
 level_attributes:
@@ -93,4 +94,14 @@ level_attributes:
       - fiscal_month
     name_column: fiscal_month_label
     time_unit: month
+  - unique_name: fiscal_quarter
+    label: Performance Quarter
+    description: Quarter of the performance year (Q1 = Sep-Nov, Q4 = Jun-Aug).
+    dataset: dim_date
+    key_columns:
+      - fiscal_year
+      - fiscal_quarter_num
+    name_column: fiscal_quarter_label
+    sort_column: fiscal_quarter_label
+    time_unit: quarter
 type: time

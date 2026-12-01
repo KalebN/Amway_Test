@@ -218,5 +218,13 @@ columns:
     comment: Performance (fiscal) month label, e.g. FY 2026 M01 (Sep)
     data_type: string
     sql: CONCAT('FY ', CAST(fiscal_year AS STRING), ' M', LPAD(CAST(fiscal_month AS STRING), 2, '0'), ' (', FORMAT_DATE('%b', full_date), ')')
+  - name: fiscal_quarter_num
+    comment: Quarter of the performance year (1 = Sep-Nov), derived from fiscal_month
+    data_type: long
+    sql: CAST(CEIL(fiscal_month / 3) AS INT64)
+  - name: fiscal_quarter_label
+    comment: Performance quarter label, e.g. FY 2026 Q1
+    data_type: string
+    sql: CONCAT('FY ', CAST(fiscal_year AS STRING), ' Q', CAST(CAST(CEIL(fiscal_month / 3) AS INT64) AS STRING))
 connection_id: con_amw-semantic-layer-poc-dev_dates_mart
 table: dim_date
