@@ -1,0 +1,206 @@
+unique_name: dim_date
+object_type: dataset
+label: dim_date
+columns:
+  - name: full_date
+    comment: Full date
+    data_type: date
+  - name: mo_yr_key_no
+    comment: Full date in YYYYMM format (INT64)
+    data_type: long
+  - name: date_key_no
+    comment: Full date in YYYYMMDD format
+    data_type: string
+  - name: year
+    comment: Year of the full date
+    data_type: long
+  - name: quarter
+    comment: Quarter of the full date
+    data_type: long
+  - name: month
+    comment: Number of the month using the full date
+    data_type: long
+  - name: month_name
+    comment: Name of the month using the full date
+    data_type: string
+  - name: year_week
+    comment: Week of the year using the full date
+    data_type: long
+  - name: month_day
+    comment: Number day of the month using the full date
+    data_type: long
+  - name: week_day
+    comment: Numbered day of the week using the full date
+    data_type: string
+  - name: week_day_name
+    comment: Day of the week's name using the full date
+    data_type: string
+  - name: workday_flag
+    comment: Flag indicating if full date is a work day
+    data_type: string
+  - name: fiscal_year
+    comment: Fiscal year of the full date
+    data_type: long
+  - name: fiscal_qtr
+    comment: Fiscal quarter of the full date
+    data_type: string
+  - name: fiscal_month
+    comment: Fiscal month of the full date
+    data_type: long
+  - name: fiscal_week
+    comment: >-
+      Week of the fiscal year: 7-day weeks counted from 1 September, so week 1
+      starts on 1 September and the last week (53) is shorter
+    data_type: long
+  - name: prev_full_date
+    comment: Previous day's full date
+    data_type: date
+  - name: prev_mo_yr_key_no
+    comment: Previous full date in YYYYMM format (INT64)
+    data_type: long
+  - name: prev_date_key_no
+    comment: Previous full date in YYYYMMDD format
+    data_type: string
+  - name: prev_year
+    comment: Year of the previous full date
+    data_type: long
+  - name: prev_quarter
+    comment: Quarter of the previous full date
+    data_type: long
+  - name: prev_month
+    comment: Number of the month using the previous full date
+    data_type: long
+  - name: prev_month_name
+    comment: Name of the month using the previous full date
+    data_type: string
+  - name: prev_year_week
+    comment: Week of the year using the previous full date
+    data_type: long
+  - name: prev_month_day
+    comment: Number day of the month using the previous full date
+    data_type: long
+  - name: prev_week_day
+    comment: Numbered day of the week using the previous full date
+    data_type: string
+  - name: prev_week_day_name
+    comment: Day of the week's name using the previous full date
+    data_type: string
+  - name: prev_workday_flag
+    comment: Flag indicating if the previous full date is a work day
+    data_type: string
+  - name: prev_fiscal_year
+    comment: Fiscal year of the previous full date
+    data_type: long
+  - name: prev_fiscal_qtr
+    comment: Fiscal quarter of the previous full date
+    data_type: string
+  - name: prev_fiscal_month
+    comment: Fiscal month of the previous full date
+    data_type: long
+  - name: prev_fiscal_week
+    comment: Fiscal week of the previous full date, same rule as fiscal_week
+    data_type: long
+  - name: lyr_full_date
+    comment: Last year's full date
+    data_type: date
+  - name: lyr_mo_yr_key_no
+    comment: Last year's full date in YYYYMM format (INT64)
+    data_type: long
+  - name: lyr_date_key_no
+    comment: Last year's full date in YYYYMMDD format
+    data_type: string
+  - name: lyr_year
+    comment: Year of last year's full date
+    data_type: long
+  - name: lyr_quarter
+    comment: Quarter of last year's full date
+    data_type: long
+  - name: lyr_month
+    comment: Number of the month using last year's full date
+    data_type: long
+  - name: lyr_month_name
+    comment: Name of the month using last year's full date
+    data_type: string
+  - name: lyr_year_week
+    comment: Week of the year using last year's full date
+    data_type: long
+  - name: lyr_month_day
+    comment: Number day of the month using last year's full date
+    data_type: long
+  - name: lyr_week_day
+    comment: Numbered day of the week using last year's full date
+    data_type: string
+  - name: lyr_week_day_name
+    comment: Day of the week's name using last year's full date
+    data_type: string
+  - name: lyr_workday_flag
+    comment: Flag indicating if last year's full date is a work day
+    data_type: string
+  - name: lyr_fiscal_year
+    comment: Fiscal year of last year's full date
+    data_type: long
+  - name: lyr_fiscal_qtr
+    comment: Fiscal quarter of last year's full date
+    data_type: string
+  - name: lyr_fiscal_month
+    comment: Fiscal month of last year's full date
+    data_type: long
+  - name: lyr_fiscal_week
+    comment: Fiscal week of last year's full date, same rule as fiscal_week
+    data_type: long
+  - name: current_day_flag
+    comment: Flag indicating whether a date is the current date
+    data_type: string
+  - name: current_month_flag
+    comment: Flag indicating whether a date is in the current month
+    data_type: string
+  - name: current_quarter_flag
+    comment: Flag indicating whether a date is in the current quarter
+    data_type: string
+  - name: current_fiscal_quarter_flag
+    comment: Flag indicating whether a date is in the current fiscal quarter
+    data_type: string
+  - name: current_year_flag
+    comment: Flag indicating whether a date is in the current year
+    data_type: string
+  - name: current_fiscal_year_flag
+    comment: Flag indicating whether a date is in the current fiscal year
+    data_type: string
+  - name: completed_last_month_flag
+    comment: Flag indicating whether a date is in the previous completed month
+    data_type: string
+  - name: completed_last_quarter_flag
+    comment: Flag indicating whether a date is in the previous completed quarter
+    data_type: string
+  - name: completed_last_fiscal_quarter_flag
+    comment: Flag indicating whether a date is in the previous completed fiscal quarter
+    data_type: string
+  - name: completed_month_in_current_year_flag
+    comment: Flag indicating whether a date is in a completed month in the current year
+    data_type: string
+  - name: completed_month_in_current_fiscal_year_flag
+    comment: >-
+      Flag indicating whether a date is in a completed month in the current
+      fiscal year
+    data_type: string
+  - name: completed_month_in_current_or_previous_year_flag
+    comment: >-
+      Flag indicating whether a date is in a completed month in the current or
+      previous year
+    data_type: string
+  - name: completed_month_in_current_or_previous_fiscal_year_flag
+    comment: >-
+      Flag indicating whether a date is in a completed month in the current or
+      previous fiscal years
+    data_type: string
+  - name: last_day_of_month_flag
+    comment: Flag indicating whether a date is the last day of a month
+    data_type: string
+  - name: future_date_flag
+    comment: Flag indicating whether a date is in the future
+    data_type: string
+  - name: newday
+    comment: date_key_no value for aggregating leap year days (YYYY0229 -> YYYY0228)
+    data_type: string
+connection_id: con_amw-semantic-layer-poc-dev_dates_mart
+table: dim_date

@@ -1,0 +1,51 @@
+unique_name: dim_affiliate
+object_type: dataset
+label: dim_affiliate
+columns:
+  - name: affiliate_id
+    comment: PK. Numeric affiliate number.
+    data_type: long
+  - name: affiliate_name
+    comment: Short affiliate name.
+    data_type: string
+  - name: affiliate_full_name
+    comment: Full affiliate name.
+    data_type: string
+  - name: default_iso_country_cd
+    comment: ISO 3166 code of the affiliate's default country.
+    data_type: string
+  - name: default_iso_currency_cd
+    comment: ISO 4217 code of the affiliate's default currency.
+    data_type: string
+  - name: default_timezone
+    comment: Affiliate's default time zone as text.
+    data_type: string
+  - name: affiliate_amway_of_account_id
+    comment: >-
+      Account number (ibo_no) of the affiliate's Amway alias distributor. NULL
+      when it has none.
+    data_type: long
+  - name: _source_system
+    comment: 'System the row came from: mdms_wwsdms01_raw.'
+    data_type: string
+  - name: _batch_id
+    comment: >-
+      job_watermark_log.job_run_id of the run that wrote the row in
+      int_affiliate.
+    data_type: string
+  - name: _ingested_ts
+    comment: When int_affiliate read the row (UTC).
+    data_type: datetime
+  - name: _loaded_ts
+    comment: When int_affiliate was written (UTC).
+    data_type: datetime
+  - name: _record_hash
+    comment: SHA-256 of the business columns, for change detection.
+    data_type: string
+  - name: _is_deleted
+    comment: >-
+      TRUE when the source row was deleted. FALSE today: hard deletes are not
+      propagated.
+    data_type: boolean
+connection_id: con_amw-semantic-layer-poc-dev_common_mart
+table: dim_affiliate

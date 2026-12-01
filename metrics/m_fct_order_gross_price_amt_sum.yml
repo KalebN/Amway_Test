@@ -1,0 +1,6 @@
+unique_name: m_fct_order_gross_price_amt_sum
+object_type: metric
+label: Gross Price Amount
+calculation_method: sum
+column: gross_price_amt
+dataset: fct_order

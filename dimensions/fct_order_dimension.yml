@@ -1,0 +1,52 @@
+unique_name: fct_order_dimension
+object_type: dimension
+label: Order Dimension
+hierarchies:
+  - unique_name: fct_order_dimension Hierarchy
+    label: Order Hierarcy
+    levels:
+      - unique_name: fct_order_dimension Level
+        secondary_attributes:
+          - unique_name: order_status
+            label: Order Status
+            contains_unique_names: false
+            dataset: fct_order
+            is_unique_key: false
+            key_columns:
+              - order_status
+            name_column: order_status
+level_attributes:
+  - unique_name: fct_order_dimension Level
+    label: fct_order_dimension Level
+    contains_unique_names: false
+    dataset: fct_order
+    is_unique_key: false
+    key_columns:
+      - order_key
+    name_column: order_key
+relationships:
+  - unique_name: fct_order_order_date_to_Date_Dim_Date_Dim Level
+    from:
+      dataset: fct_order
+      hierarchy: fct_order_dimension Hierarchy
+      join_columns:
+        - order_date
+      level: fct_order_dimension Level
+    to:
+      dimension: Date_Dim
+      level: Date_Dim Level
+    type: embedded
+  - unique_name: >-
+      fct_order_affiliate_id_to_dim_affiliate_dimension_dim_affiliate_dimension
+      Level
+    from:
+      dataset: fct_order
+      hierarchy: fct_order_dimension Hierarchy
+      join_columns:
+        - affiliate_id
+      level: fct_order_dimension Level
+    to:
+      dimension: dim_affiliate_dimension
+      level: dim_affiliate_dimension Level
+    type: embedded
+type: standard

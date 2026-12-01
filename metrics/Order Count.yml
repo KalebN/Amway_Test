@@ -1,0 +1,6 @@
+unique_name: Order Count
+object_type: metric
+label: Order Count
+calculation_method: count non-null
+column: order_key
+dataset: fct_order

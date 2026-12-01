@@ -1,0 +1,7 @@
+unique_name: Amway Test
+object_type: model
+label: Amway Test
+metrics:
+  - unique_name: m_fct_order_gross_price_amt_sum
+    folder: Order Metrics
+relationships: []

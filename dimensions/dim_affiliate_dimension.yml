@@ -1,0 +1,18 @@
+unique_name: dim_affiliate_dimension
+object_type: dimension
+label: Market
+hierarchies:
+  - unique_name: dim_affiliate_dimension Hierarchy
+    label: Market Dimension
+    levels:
+      - unique_name: dim_affiliate_dimension Level
+level_attributes:
+  - unique_name: dim_affiliate_dimension Level
+    label: dim_affiliate_dimension Level
+    contains_unique_names: false
+    dataset: dim_affiliate
+    is_unique_key: false
+    key_columns:
+      - affiliate_id
+    name_column: affiliate_name
+type: standard
