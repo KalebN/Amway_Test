@@ -223,4 +223,9 @@ columns:
     data_type: string
     sql: CONCAT('FY ', CAST(fiscal_year AS STRING), ' Q', CAST(fiscal_qtr AS STRING))
 connection_id: con_amw-semantic-layer-poc-dev_dates_mart
-table: dim_date
+sql: |-
+  /* Only the years the data covers: FY 2017 (from 1 Sep 2016) through the end of the current fiscal year (31 Aug). */
+  SELECT *
+  FROM `amw-semantic-layer-poc-dev.dates_mart.dim_date`
+  WHERE full_date >= DATE '2016-09-01'
+    AND full_date <= DATE(EXTRACT(YEAR FROM CURRENT_DATE()) + IF(EXTRACT(MONTH FROM CURRENT_DATE()) >= 9, 1, 0), 8, 31)

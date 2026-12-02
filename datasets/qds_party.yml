@@ -4,6 +4,8 @@ label: "Party (current attributes)"
 description: "One row per party (person) with current, non-identifying attributes: type, gender, age band, marital status, nationality, home region and city. No names, contact details or street addresses. Includes an Unknown (-1) member."
 connection_id: "con_amw-semantic-layer-poc-dev_order_mart"
 sql: |-
+  /* Labels: 'Unmatched' = no party could be linked (the -1 member, e.g. accounts with no party link);
+     'Not Recorded' = the party exists but Amway's source holds no value (UNK or blank). */
   WITH p AS (   /* current version of each party */
     SELECT SAFE_CAST(ssr_party_id AS INT64) AS party_id,
            party_type_desc, gender_desc, date_of_birth, is_date_of_birth_known,
@@ -29,9 +31,9 @@ sql: |-
   )
   SELECT
     g.party_id,
-    COALESCE(NULLIF(g.party_type_desc, 'UNK'), 'Unknown')          AS party_type,
-    COALESCE(NULLIF(g.gender_desc, 'UNK'), 'Unknown')              AS gender,
-    CASE WHEN g.age IS NULL OR g.age < 0 OR g.age > 110 THEN 'Unknown'
+    COALESCE(NULLIF(NULLIF(TRIM(g.party_type_desc), ''), 'UNK'), 'Not Recorded')          AS party_type,
+    COALESCE(NULLIF(NULLIF(TRIM(g.gender_desc), ''), 'UNK'), 'Not Recorded')              AS gender,
+    CASE WHEN g.age IS NULL OR g.age < 0 OR g.age > 110 THEN 'Not Recorded'
          WHEN g.age < 20 THEN 'Under 20'
          WHEN g.age < 30 THEN '20-29'
          WHEN g.age < 40 THEN '30-39'
@@ -43,16 +45,16 @@ sql: |-
          WHEN g.age < 20 THEN 1 WHEN g.age < 30 THEN 2 WHEN g.age < 40 THEN 3
          WHEN g.age < 50 THEN 4 WHEN g.age < 60 THEN 5 WHEN g.age < 70 THEN 6
          ELSE 7 END                                 AS age_band_sort,
-    COALESCE(NULLIF(g.marital_status_desc, 'UNK'), 'Unknown')      AS marital_status,
-    COALESCE(NULLIF(g.nationality_country_name, 'UNK'), 'Unknown') AS nationality,
-    COALESCE(a.country_code, 'UNK')                 AS address_country,
-    COALESCE(a.state_cd, 'Unknown')                 AS region,
-    COALESCE(a.city_name, 'Unknown')                AS city
+    COALESCE(NULLIF(NULLIF(TRIM(g.marital_status_desc), ''), 'UNK'), 'Not Recorded')      AS marital_status,
+    COALESCE(NULLIF(NULLIF(TRIM(g.nationality_country_name), ''), 'UNK'), 'Not Recorded') AS nationality,
+    COALESCE(NULLIF(NULLIF(TRIM(a.country_code), ''), 'UNK'), 'Not Recorded')                 AS address_country,
+    COALESCE(NULLIF(NULLIF(TRIM(a.state_cd), ''), 'UNK'), 'Not Recorded')                 AS region,
+    COALESCE(NULLIF(NULLIF(TRIM(a.city_name), ''), 'UNK'), 'Not Recorded')                AS city
   FROM ages g
   LEFT JOIN addr a ON a.party_id = g.party_id
   WHERE g.party_id IS NOT NULL
   UNION ALL
-  SELECT -1, 'Unknown', 'Unknown', 'Unknown', 99, 'Unknown', 'Unknown', 'UNK', 'Unknown', 'Unknown'
+  SELECT -1, 'Unmatched', 'Unmatched', 'Unmatched', 100, 'Unmatched', 'Unmatched', 'Unmatched', 'Unmatched', 'Unmatched'
 columns:
   - name: "party_id"
     data_type: "long"

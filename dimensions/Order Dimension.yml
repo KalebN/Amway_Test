@@ -34,6 +34,14 @@ hierarchies:
             key_columns:
               - "sales_channel_cd"
             name_column: "sales_channel_cd"
+          - unique_name: "Order Type"
+            folder: "Attributes - Order"
+            label: "Order Type"
+            description: "Order type from the order's type flags, in priority order: Registration, WHT (withholding tax), Renewal (incl. upgrade/downgrade), Replacement, Repair, Normal, Donation, Service, Impersonation, Preorder, Subscription, Back order; Normal when no flag is set."
+            dataset: "qds_order"
+            key_columns:
+              - "order_type"
+            name_column: "order_type"
 level_attributes:
   - unique_name: "Order"
     label: "Order"

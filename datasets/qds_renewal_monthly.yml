@@ -22,12 +22,14 @@ sql: |-
     FROM `amw-semantic-layer-poc-dev.account_mart.fct_account_contract` c
     WHERE c.contract_type_cd IN ('RENEWAL', 'AUTO_RENEWAL')
       AND c.affiliate_id IN (70, 180)
-  )
+  ),
+  base AS (
   SELECT
     m.affiliate_id,
     m.account_id,
     m.account_key,
     m.month_date,
+    m.py_end,
     1 AS eligible_flag,
     MAX(IF(r.account_id IS NOT NULL, 1, 0)) AS renewed_flag,   /* renewal contract covering the next period, signed by month end */
     MAX(IF(s.is_active AND s.account_type_cd = 'I', 1, 0)) AS active_flag   /* still an active ABO at month end */
@@ -43,7 +45,19 @@ sql: |-
     AND s.account_id   = m.account_id
     AND s.snapshot_month_key = EXTRACT(YEAR FROM m.month_date) * 100 + EXTRACT(MONTH FROM m.month_date)
   WHERE m.month_date <= CURRENT_DATE()
-  GROUP BY 1, 2, 3, 4
+  GROUP BY 1, 2, 3, 4, 5
+  )
+  SELECT
+    b.affiliate_id,
+    b.account_id,
+    b.account_key,
+    b.month_date,
+    b.eligible_flag,
+    /* NULL (not 0) when the market has no renewal contracts at all for this cohort:
+       contract history does not reach back that far, so the rate is unknown, not 0% */
+    IF(SUM(b.renewed_flag) OVER (PARTITION BY b.affiliate_id, b.py_end) = 0, NULL, b.renewed_flag) AS renewed_flag,
+    b.active_flag
+  FROM base b
 columns:
   - name: "affiliate_id"
     data_type: "long"

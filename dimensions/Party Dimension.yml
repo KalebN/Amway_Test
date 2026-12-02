@@ -82,7 +82,7 @@ level_attributes:
     name_column: "gender"
   - unique_name: "Age Band"
     label: "Age Band"
-    description: "Age today, banded; Unknown when birth date is missing or not known."
+    description: "Age today, banded; Not Recorded when birth date is missing or not known."
     dataset: "qds_party"
     key_columns:
       - "age_band"
