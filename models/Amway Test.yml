@@ -91,9 +91,26 @@ relationships:
     to:
       dimension: "Account Dimension"
       level: "Account Version"
+  - unique_name: "renewal_event_date"
+    from:
+      dataset: "fct_account_renewal"
+      join_columns:
+        - "renewal_date"
+    to:
+      dimension: "Date_Dim"
+      level: "Date_Dim Level"
+  - unique_name: "renewal_event_market"
+    from:
+      dataset: "fct_account_renewal"
+      join_columns:
+        - "affiliate_id"
+    to:
+      dimension: "Market Dimension"
+      level: "Market"
 dimensions:
   - "Payment Method Dimension"
   - "Adjustment Type Dimension"
+  - "Renewal Event Dimension"
 metrics:
   - unique_name: "Order Count"
     folder: "Metrics - Orders"
@@ -163,3 +180,7 @@ metrics:
     folder: "Metrics - Renewal"
   - unique_name: "ABO Retention Rate"
     folder: "Metrics - Renewal"
+  - unique_name: "Renewal Events"
+    folder: "Metrics - Renewal Events (prototype)"
+  - unique_name: "Renewing Accounts"
+    folder: "Metrics - Renewal Events (prototype)"

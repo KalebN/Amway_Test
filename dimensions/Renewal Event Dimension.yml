@@ -1,0 +1,55 @@
+unique_name: "Renewal Event Dimension"
+object_type: "dimension"
+label: "Renewal Event"
+is_degenerate: true
+description: "PROTOTYPE. Attributes of renewal events (type, performance year, month, effective flag)."
+hierarchies:
+  - unique_name: "Renewal Type"
+    folder: "Attributes - Renewal Event"
+    label: "Renewal Type"
+    levels:
+      - unique_name: "Renewal Type"
+  - unique_name: "Renewal Performance Year"
+    folder: "Attributes - Renewal Event"
+    label: "Renewal Performance Year"
+    levels:
+      - unique_name: "Renewal Performance Year"
+  - unique_name: "Renewal Month of Year"
+    folder: "Attributes - Renewal Event"
+    label: "Renewal Month of Year"
+    levels:
+      - unique_name: "Renewal Month of Year"
+  - unique_name: "Renewal Effective"
+    folder: "Attributes - Renewal Event"
+    label: "Renewal Effective"
+    levels:
+      - unique_name: "Renewal Effective"
+level_attributes:
+  - unique_name: "Renewal Type"
+    label: "Renewal Type"
+    description: "RENEWAL, AUTO_RENEWAL, FIVE_YEAR_RENEWAL or REVERSAL."
+    dataset: "fct_account_renewal"
+    key_columns:
+      - "renewal_type_cd"
+    name_column: "renewal_type_cd"
+  - unique_name: "Renewal Performance Year"
+    label: "Renewal Performance Year"
+    description: "Fiscal year of the renewal date (Sep-Aug, named by end year)."
+    dataset: "fct_account_renewal"
+    key_columns:
+      - "performance_year"
+    name_column: "performance_year_label"
+  - unique_name: "Renewal Month of Year"
+    label: "Renewal Month of Year"
+    description: "Calendar month of the renewal date."
+    dataset: "fct_account_renewal"
+    key_columns:
+      - "renewal_month_num"
+    name_column: "renewal_month_label"
+  - unique_name: "Renewal Effective"
+    label: "Renewal Effective"
+    description: "Effective = the event that counts as the account's renewal for its performance year."
+    dataset: "fct_account_renewal"
+    key_columns:
+      - "effective_label"
+    name_column: "effective_label"

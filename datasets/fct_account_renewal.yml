@@ -1,0 +1,45 @@
+unique_name: "fct_account_renewal"
+object_type: "dataset"
+label: "Account Renewal Events"
+description: "PROTOTYPE. One row per renewal event from the account activity log (account_mart.fct_account_renewal)."
+connection_id: "con_amw-semantic-layer-poc-dev_order_mart"
+sql: |-
+  SELECT
+    r.action_sequence_nbr,
+    r.affiliate_id,
+    r.account_id,
+    CONCAT(CAST(r.affiliate_id AS STRING), '-', CAST(r.account_id AS STRING)) AS account_ref,
+    r.renewal_date,
+    EXTRACT(MONTH FROM r.renewal_date) AS renewal_month_num,
+    FORMAT_DATE('%m-%b', r.renewal_date) AS renewal_month_label,
+    r.performance_year,
+    IF(r.performance_year > 0, CONCAT('FY ', CAST(r.performance_year AS STRING)), 'No valid date') AS performance_year_label,
+    r.year_rank,
+    r.renewal_type_cd,
+    IF(r.is_effective, 'Effective', 'Not effective') AS effective_label
+  FROM `amw-semantic-layer-poc-dev.account_mart.fct_account_renewal` r
+columns:
+  - name: "action_sequence_nbr"
+    data_type: "long"
+  - name: "affiliate_id"
+    data_type: "long"
+  - name: "account_id"
+    data_type: "long"
+  - name: "account_ref"
+    data_type: "string"
+  - name: "renewal_date"
+    data_type: "date"
+  - name: "renewal_month_num"
+    data_type: "long"
+  - name: "renewal_month_label"
+    data_type: "string"
+  - name: "performance_year"
+    data_type: "long"
+  - name: "performance_year_label"
+    data_type: "string"
+  - name: "year_rank"
+    data_type: "long"
+  - name: "renewal_type_cd"
+    data_type: "string"
+  - name: "effective_label"
+    data_type: "string"
