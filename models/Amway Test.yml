@@ -115,6 +115,56 @@ relationships:
     to:
       dimension: "Account Dimension"
       level: "Account Version"
+  - unique_name: "renewed_date"
+    from:
+      dataset: "renewal_renewed"
+      join_columns:
+        - "renewal_date"
+    to:
+      dimension: "Date_Dim"
+      level: "Date_Dim Level"
+  - unique_name: "renewed_market"
+    from:
+      dataset: "renewal_renewed"
+      join_columns:
+        - "affiliate_id"
+    to:
+      dimension: "Market Dimension"
+      level: "Market"
+  - unique_name: "renewed_account"
+    from:
+      dataset: "renewal_renewed"
+      join_columns:
+        - "affiliate_id"
+        - "account_id"
+    to:
+      dimension: "Account Dimension"
+      level: "Account"
+  - unique_name: "eligible_date"
+    from:
+      dataset: "renewal_eligible"
+      join_columns:
+        - "eligible_date"
+    to:
+      dimension: "Date_Dim"
+      level: "Date_Dim Level"
+  - unique_name: "eligible_market"
+    from:
+      dataset: "renewal_eligible"
+      join_columns:
+        - "affiliate_id"
+    to:
+      dimension: "Market Dimension"
+      level: "Market"
+  - unique_name: "eligible_account"
+    from:
+      dataset: "renewal_eligible"
+      join_columns:
+        - "affiliate_id"
+        - "account_id"
+    to:
+      dimension: "Account Dimension"
+      level: "Account"
 dimensions:
   - "Payment Method Dimension"
   - "Adjustment Type Dimension"
@@ -192,3 +242,9 @@ metrics:
     folder: "Metrics - Renewal Events (prototype)"
   - unique_name: "Renewing Accounts"
     folder: "Metrics - Renewal Events (prototype)"
+  - unique_name: "Renewed (Renewal Table)"
+    folder: "Metrics - Renewal (Renewal Table)"
+  - unique_name: "Eligible for Renewal (Renewal Table)"
+    folder: "Metrics - Renewal (Renewal Table)"
+  - unique_name: "Renewal Rate (Renewal Table)"
+    folder: "Metrics - Renewal (Renewal Table)"

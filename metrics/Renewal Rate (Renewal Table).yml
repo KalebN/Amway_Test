@@ -1,0 +1,6 @@
+unique_name: "Renewal Rate (Renewal Table)"
+object_type: "metric_calc"
+label: "Renewal Rate (Renewal Table)"
+description: "Renewed (Renewal Table) / Eligible for Renewal (Renewal Table). Built only from fct_account_renewal with no query dataset. Report at fiscal year or quarter: renewal dates shift by weeks between years, so monthly values swing. Can exceed 100% because the numerator includes renewers who were not eligible a year earlier."
+expression: "Divide([Measures].[Renewed (Renewal Table)], [Measures].[Eligible for Renewal (Renewal Table)])"
+format: "percent"

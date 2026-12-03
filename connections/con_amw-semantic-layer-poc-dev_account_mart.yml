@@ -1,0 +1,6 @@
+unique_name: "con_amw-semantic-layer-poc-dev_account_mart"
+object_type: "connection"
+label: "con_amw-semantic-layer-poc-dev_account_mart"
+as_connection: "Amway_GBQ"
+database: "amw-semantic-layer-poc-dev"
+schema: "account_mart"
