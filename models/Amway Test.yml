@@ -107,6 +107,14 @@ relationships:
     to:
       dimension: "Market Dimension"
       level: "Market"
+  - unique_name: "renewal_event_account"
+    from:
+      dataset: "fct_account_renewal"
+      join_columns:
+        - "account_key"
+    to:
+      dimension: "Account Dimension"
+      level: "Account Version"
 dimensions:
   - "Payment Method Dimension"
   - "Adjustment Type Dimension"

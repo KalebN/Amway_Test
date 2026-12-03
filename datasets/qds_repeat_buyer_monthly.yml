@@ -42,7 +42,7 @@ sql: |-
     COALESCE(s.account_key, -1)      AS account_key
   FROM agg g
   JOIN starts st ON st.affiliate_id = g.affiliate_id
-  LEFT JOIN `amw-semantic-layer-poc-dev.account_mart.dim_account_monthly_snapshot` s
+  LEFT JOIN `amw-semantic-layer-poc-dev.account_mart.fct_account_snapshot` s
     ON  s.affiliate_id = g.affiliate_id
     AND s.account_id   = g.account_id
     AND s.snapshot_month_key = EXTRACT(YEAR FROM g.report_month) * 100 + EXTRACT(MONTH FROM g.report_month)

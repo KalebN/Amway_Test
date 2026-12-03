@@ -13,9 +13,9 @@ sql: |-
     CAST(a.account_id AS STRING) AS account_label,
     COALESCE(a.account_type_cd, 'UNK') AS account_type_cd,
     COALESCE(NULLIF(NULLIF(TRIM(a.account_type_desc), ''), 'UNK'), 'Not Recorded') AS account_type_desc,
-    COALESCE(NULLIF(NULLIF(TRIM(a.account_status_name), ''), 'UNK'), 'Not Recorded') AS account_status_name,
-    COALESCE(NULLIF(NULLIF(TRIM(a.business_nature_name), ''), 'UNK'), 'Not Recorded') AS business_nature_name,
-    COALESCE(NULLIF(NULLIF(TRIM(a.segment_name), ''), 'UNK'), 'Not Recorded') AS segment_name,
+    COALESCE(NULLIF(NULLIF(TRIM(a.status_desc), ''), 'UNK'), 'Not Recorded') AS account_status_name,
+    COALESCE(NULLIF(NULLIF(TRIM(a.business_nature_desc), ''), 'UNK'), 'Not Recorded') AS business_nature_name,
+    COALESCE(NULLIF(NULLIF(TRIM(a.account_segment_name), ''), 'UNK'), 'Not Recorded') AS segment_name,
     COALESCE(NULLIF(NULLIF(TRIM(MAX(IF(a.is_current, a.account_type_desc, NULL)) OVER (PARTITION BY a.affiliate_id, a.account_id)), ''), 'UNK'), 'Not Recorded') AS current_account_type_desc
   FROM `amw-semantic-layer-poc-dev.account_mart.dim_account` a
   UNION ALL

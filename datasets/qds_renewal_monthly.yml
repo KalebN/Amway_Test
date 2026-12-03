@@ -6,7 +6,7 @@ connection_id: "con_amw-semantic-layer-poc-dev_order_mart"
 sql: |-
   WITH elig AS (
     SELECT s.affiliate_id, s.account_id, s.account_key, s.snapshot_date AS py_end
-    FROM `amw-semantic-layer-poc-dev.account_mart.dim_account_monthly_snapshot` s
+    FROM `amw-semantic-layer-poc-dev.account_mart.fct_account_snapshot` s
     WHERE EXTRACT(MONTH FROM s.snapshot_date) = 8
       AND s.affiliate_id IN (70, 180)
       AND s.account_type_cd = 'I'   /* I = Amway Business (ABO), verified */
@@ -40,7 +40,7 @@ sql: |-
     AND r.end_date > m.py_end
     AND r.eff_date > DATE '1900-01-01'
     AND r.eff_date < DATE_ADD(m.month_date, INTERVAL 1 MONTH)
-  LEFT JOIN `amw-semantic-layer-poc-dev.account_mart.dim_account_monthly_snapshot` s
+  LEFT JOIN `amw-semantic-layer-poc-dev.account_mart.fct_account_snapshot` s
     ON  s.affiliate_id = m.affiliate_id
     AND s.account_id   = m.account_id
     AND s.snapshot_month_key = EXTRACT(YEAR FROM m.month_date) * 100 + EXTRACT(MONTH FROM m.month_date)
