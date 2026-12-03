@@ -1,0 +1,32 @@
+unique_name: "Prior Year Renewal Dimension"
+object_type: "dimension"
+label: "Prior Year Renewal"
+type: "standard"
+description: "Whether the renewing account also had an effective renewal (year_rank = 1) in the previous performance year. Renewals with no match are first renewals or reactivations. Built from fct_account_renewal itself (no query dataset)."
+hierarchies:
+  - unique_name: "Prior Year Renewal Hierarchy"
+    folder: "Attributes - Renewal"
+    label: "Prior Year Renewal"
+    levels:
+      - unique_name: "Prior Year Renewal Status"
+      - unique_name: "Prior Year Renewal Key"
+        is_hidden: true
+level_attributes:
+  - unique_name: "Prior Year Renewal Status"
+    label: "Prior Year Renewal Status"
+    description: "Renewed prior year = the account renewed (year_rank = 1) in the previous performance year."
+    dataset: "renewal_prior_year"
+    key_columns:
+      - "prior_status"
+    name_column: "prior_status"
+  - unique_name: "Prior Year Renewal Key"
+    label: "Prior Year Renewal Key"
+    description: "Hidden join key: market, account, performance year, counted flag."
+    dataset: "renewal_prior_year"
+    key_columns:
+      - "affiliate_id"
+      - "account_id"
+      - "performance_year"
+      - "counted_key"
+    name_column: "prior_key_label"
+    is_hidden: true

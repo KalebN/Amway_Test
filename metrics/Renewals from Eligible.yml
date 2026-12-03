@@ -1,0 +1,6 @@
+unique_name: "Renewals from Eligible"
+object_type: "metric_calc"
+label: "Renewals from Eligible"
+description: "Renewals by accounts that were eligible: renewed this performance year and also renewed the previous one. Excludes first renewals (new registrations) and reactivations. Numerator of Renewal Rate."
+expression: "([Measures].[Renewals], [Prior Year Renewal Dimension].[Prior Year Renewal Hierarchy].[Prior Year Renewal Status].&[Renewed prior year])"
+format: "#,##0"

@@ -1,0 +1,31 @@
+unique_name: "Renewal Detail Dimension"
+object_type: "dimension"
+label: "Renewal Detail"
+is_degenerate: true
+description: "Row-level attributes of fct_account_renewal, for checking what the table contains. The renewal measures count only Rank 1 rows (reversed or not); use Renewal Table Rows to see everything."
+hierarchies:
+  - unique_name: "Renewal Year Rank"
+    folder: "Attributes - Renewal"
+    label: "Renewal Year Rank"
+    levels:
+      - unique_name: "Renewal Year Rank"
+  - unique_name: "Renewal Reversal"
+    folder: "Attributes - Renewal"
+    label: "Renewal Reversal"
+    levels:
+      - unique_name: "Renewal Reversal"
+level_attributes:
+  - unique_name: "Renewal Year Rank"
+    label: "Renewal Year Rank"
+    description: "year_rank of the row within the account's performance year (Rank 1 = the one that counts)."
+    dataset: "renewal_renewed"
+    key_columns:
+      - "year_rank"
+    name_column: "year_rank_label"
+  - unique_name: "Renewal Reversal"
+    label: "Renewal Reversal"
+    description: "Whether the row is a reversal."
+    dataset: "renewal_renewed"
+    key_columns:
+      - "reversal_label"
+    name_column: "reversal_label"

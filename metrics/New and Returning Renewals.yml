@@ -1,0 +1,6 @@
+unique_name: "New and Returning Renewals"
+object_type: "metric_calc"
+label: "New and Returning Renewals"
+description: "Renewals by accounts that did not renew the previous performance year: first renewals (new registrations) plus reactivations. Renewals minus Renewals from Eligible."
+expression: "CASE WHEN ISEMPTY([Measures].[Renewals]) THEN NULL WHEN ISEMPTY([Measures].[Renewals from Eligible]) THEN [Measures].[Renewals] ELSE [Measures].[Renewals] - [Measures].[Renewals from Eligible] END"
+format: "#,##0"

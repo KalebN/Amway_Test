@@ -1,7 +1,7 @@
 unique_name: "Amway Test"
 object_type: "model"
 label: "Amway Test"
-description: "Orders (header, lines, adjustments, payments, shipments) with Repeat Buyer and Renewal Rate by market, month and account type."
+description: "Orders (header, lines, adjustments, payments, shipments) with Repeat Buyer (by month) and Renewal Rate (by performance year, from fct_account_renewal) by market and account type."
 relationships:
   - unique_name: "fct_order_to_Order"
     from:
@@ -67,71 +67,23 @@ relationships:
     to:
       dimension: "Account Dimension"
       level: "Account Version"
-  - unique_name: "renewal_date"
+  - unique_name: "renewal_year"
     from:
-      dataset: "qds_renewal_monthly"
+      dataset: "renewal_renewed"
       join_columns:
-        - "month_date"
+        - "performance_year_date"
     to:
       dimension: "Date_Dim"
       level: "Date_Dim Level"
   - unique_name: "renewal_market"
     from:
-      dataset: "qds_renewal_monthly"
+      dataset: "renewal_renewed"
       join_columns:
         - "affiliate_id"
     to:
       dimension: "Market Dimension"
       level: "Market"
   - unique_name: "renewal_account"
-    from:
-      dataset: "qds_renewal_monthly"
-      join_columns:
-        - "account_key"
-    to:
-      dimension: "Account Dimension"
-      level: "Account Version"
-  - unique_name: "renewal_event_date"
-    from:
-      dataset: "fct_account_renewal"
-      join_columns:
-        - "renewal_date"
-    to:
-      dimension: "Date_Dim"
-      level: "Date_Dim Level"
-  - unique_name: "renewal_event_market"
-    from:
-      dataset: "fct_account_renewal"
-      join_columns:
-        - "affiliate_id"
-    to:
-      dimension: "Market Dimension"
-      level: "Market"
-  - unique_name: "renewal_event_account"
-    from:
-      dataset: "fct_account_renewal"
-      join_columns:
-        - "account_key"
-    to:
-      dimension: "Account Dimension"
-      level: "Account Version"
-  - unique_name: "renewed_date"
-    from:
-      dataset: "renewal_renewed"
-      join_columns:
-        - "renewal_date"
-    to:
-      dimension: "Date_Dim"
-      level: "Date_Dim Level"
-  - unique_name: "renewed_market"
-    from:
-      dataset: "renewal_renewed"
-      join_columns:
-        - "affiliate_id"
-    to:
-      dimension: "Market Dimension"
-      level: "Market"
-  - unique_name: "renewed_account"
     from:
       dataset: "renewal_renewed"
       join_columns:
@@ -140,11 +92,22 @@ relationships:
     to:
       dimension: "Account Dimension"
       level: "Account"
-  - unique_name: "eligible_date"
+  - unique_name: "renewal_prior_year"
+    from:
+      dataset: "renewal_renewed"
+      join_columns:
+        - "affiliate_id"
+        - "account_id"
+        - "prior_performance_year"
+        - "counted_key"
+    to:
+      dimension: "Prior Year Renewal Dimension"
+      level: "Prior Year Renewal Key"
+  - unique_name: "eligible_year"
     from:
       dataset: "renewal_eligible"
       join_columns:
-        - "eligible_date"
+        - "eligible_year_date"
     to:
       dimension: "Date_Dim"
       level: "Date_Dim Level"
@@ -168,7 +131,7 @@ relationships:
 dimensions:
   - "Payment Method Dimension"
   - "Adjustment Type Dimension"
-  - "Renewal Event Dimension"
+  - "Renewal Detail Dimension"
 metrics:
   - unique_name: "Order Count"
     folder: "Metrics - Orders"
@@ -224,9 +187,13 @@ metrics:
     folder: "Metrics - Repeat Buyer"
   - unique_name: "Repeat Buyer Rate YoY Change"
     folder: "Metrics - Repeat Buyer"
-  - unique_name: "ABOs Eligible for Renewal"
+  - unique_name: "Renewals"
     folder: "Metrics - Renewal"
-  - unique_name: "ABOs Renewed"
+  - unique_name: "Renewals from Eligible"
+    folder: "Metrics - Renewal"
+  - unique_name: "New and Returning Renewals"
+    folder: "Metrics - Renewal"
+  - unique_name: "Eligible Accounts"
     folder: "Metrics - Renewal"
   - unique_name: "Renewal Rate"
     folder: "Metrics - Renewal"
@@ -234,17 +201,5 @@ metrics:
     folder: "Metrics - Renewal"
   - unique_name: "Renewal Rate YoY Change"
     folder: "Metrics - Renewal"
-  - unique_name: "ABOs Still Active"
+  - unique_name: "Renewal Table Rows"
     folder: "Metrics - Renewal"
-  - unique_name: "ABO Retention Rate"
-    folder: "Metrics - Renewal"
-  - unique_name: "Renewal Events"
-    folder: "Metrics - Renewal Events (prototype)"
-  - unique_name: "Renewing Accounts"
-    folder: "Metrics - Renewal Events (prototype)"
-  - unique_name: "Renewed (Renewal Table)"
-    folder: "Metrics - Renewal (Renewal Table)"
-  - unique_name: "Eligible for Renewal (Renewal Table)"
-    folder: "Metrics - Renewal (Renewal Table)"
-  - unique_name: "Renewal Rate (Renewal Table)"
-    folder: "Metrics - Renewal (Renewal Table)"
