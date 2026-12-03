@@ -1,11 +1,6 @@
 unique_name: "Renewal Rate LY"
 object_type: "metric_calc"
 label: "Renewal Rate LY"
-description: "Renewal Rate for the previous performance (fiscal) year: Renewals from Eligible / Eligible Accounts, both a year back. Empty when there is no prior-year data. Use with fiscal year."
-expression: |-
-  CASE
-    WHEN ISEMPTY([Measures].[Eligible Accounts]) THEN NULL
-    WHEN ISEMPTY((ParallelPeriod([Date_Dim].[Fiscal_Hierarchy].[fiscal_year], 1, [Date_Dim].[Fiscal_Hierarchy].CurrentMember), [Measures].[Eligible Accounts])) THEN NULL
-    ELSE (ParallelPeriod([Date_Dim].[Fiscal_Hierarchy].[fiscal_year], 1, [Date_Dim].[Fiscal_Hierarchy].CurrentMember), [Measures].[Renewals from Eligible]) / (ParallelPeriod([Date_Dim].[Fiscal_Hierarchy].[fiscal_year], 1, [Date_Dim].[Fiscal_Hierarchy].CurrentMember), [Measures].[Eligible Accounts])
-  END
+description: "Renewal Rate for the previous performance (fiscal) year: Renewals from Eligible LY / Eligible Accounts LY. Uses rows dated forward instead of ParallelPeriod, so it is correct under any market or account filter, including markets with no order data. Empty when there is no prior-year data."
+expression: "Divide([Measures].[Renewals from Eligible LY], [Measures].[Eligible Accounts LY])"
 format: "percent"

@@ -1,7 +1,7 @@
 unique_name: "renewal_eligible"
 object_type: "dataset"
 label: "Renewals - eligible next year (renewal table)"
-description: "account_mart.fct_account_renewal (physical table, no query dataset). Same rows as renewal_renewed, dated one performance year later: an account's effective renewal (year_rank = 1) in performance year N makes it eligible to renew in N + 1."
+description: "account_mart.fct_account_renewal (physical table, no query dataset). Same rows as renewal_renewed, dated one performance year later: an account's effective renewal (year_rank = 1) in performance year N makes it eligible to renew in N + 1. Also joins the Prior Year Renewal dimension (account + N - 1) so Renewals from Eligible LY can count last year's renewals by accounts that were eligible."
 connection_id: "con_amw-semantic-layer-poc-dev_account_mart"
 table: "fct_account_renewal"
 columns:
@@ -23,3 +23,9 @@ columns:
   - name: "eligible_year_date"
     data_type: "date"
     sql: "IF(performance_year BETWEEN 2000 AND 2100, DATE(performance_year, 9, 1), NULL)"
+  - name: "prior_performance_year"
+    data_type: "long"
+    sql: "performance_year - 1"
+  - name: "counted_key"
+    data_type: "long"
+    sql: "1"

@@ -1,0 +1,6 @@
+unique_name: "Renewals from Eligible LY"
+object_type: "metric_calc"
+label: "Renewals from Eligible LY"
+description: "Renewals from Eligible for the previous performance year: last year's renewals by accounts that also renewed the year before. Numerator of Renewal Rate LY. Built from rows dated forward, not ParallelPeriod, so it works under any filter."
+expression: "([Measures].[Eligible Accounts], [Prior Year Renewal Dimension].[Prior Year Renewal Hierarchy].[Prior Year Renewal Status].&[Renewed prior year])"
+format: "#,##0"
