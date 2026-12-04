@@ -1,7 +1,7 @@
 unique_name: "Eligible Accounts"
 object_type: "metric"
 label: "Eligible Accounts"
-description: "Accounts eligible to renew in the performance year: those with an effective renewal (year_rank = 1) in the previous performance year. Denominator of Renewal Rate. Report by fiscal year (= performance year)."
+description: "Accounts eligible to renew: those with an effective renewal (year_rank = 1 AND is_effective) 12 months earlier, counted in that eligible month. Rolls up to quarter and fiscal year. Denominator of Renewal Rate."
 calculation_method: "sum"
 dataset: "renewal_eligible"
 column: "eligible_flag"

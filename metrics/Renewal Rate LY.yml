@@ -1,6 +1,6 @@
 unique_name: "Renewal Rate LY"
 object_type: "metric_calc"
 label: "Renewal Rate LY"
-description: "Renewal Rate for the previous performance (fiscal) year: Renewals from Eligible LY / Eligible Accounts LY. Uses rows dated forward instead of ParallelPeriod, so it is correct under any market or account filter, including markets with no order data. Empty when there is no prior-year data."
+description: "Renewal Rate for the same period last year: Renewals from Eligible LY / Eligible Accounts LY. Uses forward-dated rows instead of ParallelPeriod, so it is correct under any market or account filter, including markets with no order data. Works by month, quarter or fiscal year."
 expression: "Divide([Measures].[Renewals from Eligible LY], [Measures].[Eligible Accounts LY])"
 format: "percent"

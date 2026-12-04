@@ -1,7 +1,7 @@
 unique_name: "Renewals"
 object_type: "metric"
 label: "Renewals"
-description: "Accounts with an effective renewal in the performance year (fct_account_renewal rows with year_rank = 1, reversed or not, matching Amway). Includes first renewals and reactivations. Report by fiscal year (= performance year)."
+description: "Accounts with an effective renewal (fct_account_renewal rows with year_rank = 1 AND is_effective). Dated by renewal month; rolls up to quarter and fiscal year (= performance year). Includes first renewals and reactivations."
 calculation_method: "sum"
 dataset: "renewal_renewed"
 column: "counted_flag"

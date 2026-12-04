@@ -1,7 +1,7 @@
 unique_name: "Amway Test"
 object_type: "model"
 label: "Amway Test"
-description: "Orders (header, lines, adjustments, payments, shipments) with Repeat Buyer (by month) and Renewal Rate (by performance year, from fct_account_renewal) by market and account type."
+description: "Orders (header, lines, adjustments, payments, shipments) with Repeat Buyer (by month) and Renewal Rate (by month and fiscal year, from fct_account_renewal) by market and account type."
 relationships:
   - unique_name: "fct_order_to_Order"
     from:
@@ -71,7 +71,7 @@ relationships:
     from:
       dataset: "renewal_renewed"
       join_columns:
-        - "performance_year_date"
+        - "renewal_month"
     to:
       dimension: "Date_Dim"
       level: "Date_Dim Level"
@@ -107,7 +107,7 @@ relationships:
     from:
       dataset: "renewal_eligible"
       join_columns:
-        - "eligible_year_date"
+        - "eligible_month"
     to:
       dimension: "Date_Dim"
       level: "Date_Dim Level"
@@ -143,7 +143,7 @@ relationships:
     from:
       dataset: "renewal_eligible_ly"
       join_columns:
-        - "eligible_ly_year_date"
+        - "eligible_ly_month"
     to:
       dimension: "Date_Dim"
       level: "Date_Dim Level"

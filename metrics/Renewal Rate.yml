@@ -1,6 +1,6 @@
 unique_name: "Renewal Rate"
 object_type: "metric_calc"
 label: "Renewal Rate"
-description: "Renewals from Eligible / Eligible Accounts: share of accounts that renewed last performance year and renewed again this year. Built only from fct_account_renewal (year_rank = 1). Report by fiscal year (= performance year). The current year is partial until its renewal period ends."
+description: "Renewals from Eligible / Eligible Accounts. Built only from fct_account_renewal (year_rank = 1 AND is_effective). Works by month, quarter or fiscal year. Monthly values swing because accounts renew before or after their eligible month; the fiscal-year rate is the headline figure."
 expression: "Divide([Measures].[Renewals from Eligible], [Measures].[Eligible Accounts])"
 format: "percent"

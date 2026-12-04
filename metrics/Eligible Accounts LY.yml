@@ -1,7 +1,7 @@
 unique_name: "Eligible Accounts LY"
 object_type: "metric"
 label: "Eligible Accounts LY"
-description: "Eligible Accounts for the previous performance year: renewals (year_rank = 1) two performance years earlier. Denominator of Renewal Rate LY. Built from rows dated forward, not ParallelPeriod, so it works under any filter. Report by fiscal year (= performance year)."
+description: "Eligible Accounts for the same period last year: effective renewals (year_rank = 1 AND is_effective) 24 months earlier. Denominator of Renewal Rate LY. Built from forward-dated rows, not ParallelPeriod, so it works under any filter."
 calculation_method: "sum"
 dataset: "renewal_eligible_ly"
 column: "eligible_ly_flag"
